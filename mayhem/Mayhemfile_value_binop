@@ -1,0 +1,5 @@
+project: savantenvs/cel-rust
+target: value_binop
+cmds:
+  - cmd: /mayhem/value_binop
+    libfuzzer: true

@@ -1,0 +1,1 @@
+resource.name.startsWith("/groups/" + auth.claims.group)

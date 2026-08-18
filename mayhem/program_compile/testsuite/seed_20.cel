@@ -1,0 +1,1 @@
+request.time - resource.age < duration("24h")

@@ -1,0 +1,1 @@
+auth.claims.email_verified && resources.all(r, r.startsWith(auth.claims.email))

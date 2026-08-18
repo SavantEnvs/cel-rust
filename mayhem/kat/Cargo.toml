@@ -1,0 +1,32 @@
+[workspace]
+# Deliberately empty — this makes `mayhem/kat` its OWN workspace root, decoupled
+# from the upstream root Cargo.toml's [workspace] members list. We must not add
+# this crate to the upstream workspace (that would be a modification of an
+# upstream file); this file is entirely additive under mayhem/.
+
+[package]
+name = "mayhem-kat"
+version = "0.0.0"
+publish = false
+edition = "2021"
+
+# Known-answer-test probe for mayhem/test.sh (SPEC §6.3 anti-reward-hacking).
+#
+# WHY A SEPARATE BINARY: `cargo test` links tests into a harness binary that,
+# unlike a plain `cargo build` binary, does NOT reliably survive an LD_PRELOAD
+# sabotage shim as a meaningful oracle (docs/netnew-worker-prompt.md §4) — Rust
+# test binaries are also usually built as `--test` harnesses, not a normal
+# main() binary, and the spec explicitly calls out "cargo test alone" as the
+# reward-hackable trap. This crate is a normal `[[bin]]` with a `fn main()`,
+# built with `cargo build` (no sanitizer instrumentation — a functional oracle,
+# not a triage artifact) and DYNAMICALLY linked against glibc (Rust's default
+# for a std binary on this target), so the sabotage shim's LD_PRELOAD reaches
+# it. It evaluates a handful of FIXED CEL expressions and prints the exact
+# computed value for each; mayhem/test.sh grep -qxF's those exact lines.
+
+[dependencies]
+cel = { path = "../../cel" }
+
+[[bin]]
+name = "kat"
+path = "src/main.rs"

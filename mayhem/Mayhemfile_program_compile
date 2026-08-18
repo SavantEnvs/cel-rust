@@ -1,0 +1,8 @@
+project: savantenvs/cel-rust
+target: program_compile
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/program_compile/testsuite
+cmds:
+  - cmd: /mayhem/program_compile
+    libfuzzer: true
